@@ -20,7 +20,7 @@ const OSIS_MEMBERS = {
     role: "Ketua OSIS",
     badge: "Ketua",
     division: "Badan Pengurus Harian Inti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/khaira.png",
     bio: "Pemimpin yang berdedikasi membangun sinergi, integritas, dan semangat kebersamaan seluruh siswa Taruna Mandiri menuju organisasi yang berdaya saing.",
     hobbies: ["Public Speaking", "Debat Organisasi", "Membaca Buku", "Catur"],
     socials: {
@@ -33,7 +33,7 @@ const OSIS_MEMBERS = {
     role: "Wakil Ketua",
     badge: "Wakil Ketua",
     division: "Badan Pengurus Harian Inti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/Danish2.png",
     bio: "Fokus pada penguatan soliditas internal, koordinasi lintas divisi, serta kedisiplinan eksekusi program demi kemajuan sekolah bersama.",
     hobbies: ["Futsal", "Manajemen Tim", "Badminton", "Musik Akustik"],
     socials: {
@@ -46,7 +46,7 @@ const OSIS_MEMBERS = {
     role: "Sekretaris I",
     badge: "Sekretaris I",
     division: "Administrasi & Kesekretariatan",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/rista.png",
     bio: "Teliti dan terorganisir dalam mengelola administrasi, pengarsipan resmi, dan korespondensi organisasi demi tata kelola yang profesional.",
     hobbies: ["Menulis Jurnal", "Tipografi", "Membaca Novel", "Bulu Tangkis"],
     socials: {
@@ -59,7 +59,7 @@ const OSIS_MEMBERS = {
     role: "Sekretaris II",
     badge: "Sekretaris II",
     division: "Administrasi & Kesekretariatan",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/danishwara.png",
     bio: "Mengedepankan ketepatan data dan efisiensi waktu dalam penyusunan jadwal, risalah rapat, serta inventarisasi dokumen OSIS.",
     hobbies: ["Coding & Web", "Desain Notulensi", "Membaca Ensiklopedia", "Game Strategi"],
     socials: {
@@ -72,7 +72,7 @@ const OSIS_MEMBERS = {
     role: "Bendahara I",
     badge: "Bendahara I",
     division: "Keuangan & Anggaran",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/aiko.png",
     bio: "Akurat dan transparan dalam tata kelola anggaran kas organisasi guna mendukung suksesnya agenda kegiatan siswa secara akuntabel.",
     hobbies: ["Manajemen Keuangan", "Baking & Cooking", "Mendengarkan Musik", "Fotografi Estetik"],
     socials: {
@@ -85,7 +85,7 @@ const OSIS_MEMBERS = {
     role: "Bendahara II",
     badge: "Bendahara II",
     division: "Keuangan & Anggaran",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/BPH/dania.png",
     bio: "Cermat dalam verifikasi alokasi dana dan pencatatan transaksi agar setiap pembiayaan kegiatan berjalan tertib dan tepat guna.",
     hobbies: ["Matematika Terapan", "Melukis Cat Air", "Bulu Tangkis", "Menyusun Planner"],
     socials: {
@@ -98,7 +98,7 @@ const OSIS_MEMBERS = {
     role: "Koordinasi PDD",
     badge: "Koordinator PDD",
     division: "Divisi Publikasi Dan Desain",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/PDD/altan.png",
     bio: "Kreator visual yang berfokus menciptakan identitas desain modern, sinematografi acara, dan media publikasi digital OSIS yang berkelas.",
     hobbies: ["Graphic Design", "UI/UX Design", "Videografi", "Street Photography"],
     socials: {
@@ -110,8 +110,8 @@ const OSIS_MEMBERS = {
     name: "Khadziya Ramadhani Gultom",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/zia.png",
     bio: "Antusias dalam merancang tata letak feeds sosial media, ilustrasi kreatif, dan konten informatif yang menarik perhatian siswa.",
     hobbies: ["Digital Illustration", "Motion Graphic", "Hand Lettering", "Koleksi Seni"],
     socials: {
@@ -123,8 +123,8 @@ const OSIS_MEMBERS = {
     name: "Piter Tampubolon",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/peter.png",
     bio: "Pengambil momen visual di balik lensa dengan ketajaman estetika dokumentasi kegiatan dan produksi video profil sekolah.",
     hobbies: ["Dokumentasi Foto", "Color Grading", "Editing Video", "Gitar Akustik"],
     socials: {
@@ -136,8 +136,8 @@ const OSIS_MEMBERS = {
     name: "Kembang Cahsingpadang W",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/agda.png",
     bio: "Berdedikasi merancang dekorasi panggung artistik dan visual branding acara yang berkesan serta memanjakan mata.",
     hobbies: ["Dekorasi Artistik", "Crafting", "Sketsa Visual", "Fotografi Alam"],
     socials: {
@@ -149,8 +149,8 @@ const OSIS_MEMBERS = {
     name: "Atika Putri Najmiya",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/miya.png",
     bio: "Aktif menyusun konten grafis publikasi dan copywriting interaktif untuk menyebarkan pesan positif serta info OSIS secara luas.",
     hobbies: ["Copywriting Kreatif", "Desain Poster", "Membaca Webtoon", "Podcast"],
     socials: {
@@ -162,8 +162,8 @@ const OSIS_MEMBERS = {
     name: "Said Jibril Tjikoe",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/said.png",
     bio: "Fokus pada operasional multimedia, tata panggung teknis, dan live streaming kegiatan sekolah dengan performa andal.",
     hobbies: ["Audio Engineering", "Videografi Kamera", "Hardware Setup", "E-Sports"],
     socials: {
@@ -175,8 +175,8 @@ const OSIS_MEMBERS = {
     name: "Malaeka Ayu Siti Almiah",
     role: "Anggota PDD",
     badge: "Anggota PDD",
-    division: "Divisi Publikasi, Dekorasi & Dokumentasi",
-    image: "assets/LogoTM.jpeg",
+    division: "Divisi Publikasi Dan Desain",
+    image: "assets/foto_website/PDD/malaeka.png",
     bio: "Mengemas feed media sosial dan arsip galeri sekolah dengan konsep visual yang rapi, modern, dan harmonis.",
     hobbies: ["Fotografi Potret", "Kreator Konten", "Fashion & Styling", "Journaling"],
     socials: {
@@ -189,7 +189,7 @@ const OSIS_MEMBERS = {
     role: "Koordinasi Pelita",
     badge: "Koordinator Pelita",
     division: "Divisi Pendidikan & Lingkungan Hidup",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Pelita/nayla.png",
     bio: "Inspirator program literasi siswa dan aksi peduli lingkungan hijau untuk menciptakan ekosistem sekolah yang asri dan cerdas.",
     hobbies: ["Sains Lingkungan", "Urban Gardening", "Membaca Buku", "Volunteering"],
     socials: {
@@ -202,7 +202,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Pelita",
     badge: "Anggota Pelita",
     division: "Divisi Pendidikan & Lingkungan Hidup",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Pelita/dika.png",
     bio: "Penggerak inisiatif bank sampah, konservasi energi sekolah, dan edukasi ramah lingkungan bagi generasi muda Taruna Mandiri.",
     hobbies: ["Daur Ulang Kreatif", "Sepeda Santai", "Eksplorasi Alam", "Pencak Silat"],
     socials: {
@@ -215,7 +215,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Pelita",
     badge: "Anggota Pelita",
     division: "Divisi Pendidikan & Lingkungan Hidup",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Pelita/nadhira.png",
     bio: "Mendorong atmosfer belajar yang kolaboratif lewat kelompok studi siswa, seminar edukasi, dan bedah buku berkala.",
     hobbies: ["Debat Ilmiah", "Kepenulisan Esai", "Membaca Sains", "Renang"],
     socials: {
@@ -228,7 +228,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Pelita",
     badge: "Anggota Pelita",
     division: "Divisi Pendidikan & Lingkungan Hidup",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Pelita/zahra.png",
     bio: "Peduli pada keberlanjutan alam dan pengasrian sudut sekolah melalui penghijauan serta edukasi gaya hidup minim sampah.",
     hobbies: ["Menanam Sukulen", "Merajut (Crochet)", "Menulis Puisi", "Cooking"],
     socials: {
@@ -241,7 +241,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Pelita",
     badge: "Anggota Pelita",
     division: "Divisi Pendidikan & Lingkungan Hidup",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Pelita/shafa.png",
     bio: "Semangat menyelenggarakan workshop edukasi interaktif dan program tutor sebaya untuk membantu prestasi akademis teman seangkatan.",
     hobbies: ["Bahasa Asing", "Public Speaking", "Mendengarkan Podcast", "Yoga"],
     socials: {
@@ -254,7 +254,7 @@ const OSIS_MEMBERS = {
     role: "Koordinasi Seniora",
     badge: "Koordinator Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/imam.png",
     bio: "Penyemangat talenta siswa di bidang olahraga dan pentas seni, menjunjung tinggi sportivitas dan kreativitas tanpa batas.",
     hobbies: ["Basket", "Lari Marathon", "Gitar Elektrik", "Fotografi Olahraga"],
     socials: {
@@ -267,7 +267,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/nethanya.png",
     bio: "Mengekspresikan dinamika seni tari dan koreografi pertunjukan untuk memeriahkan setiap festival dan pentas panggung sekolah.",
     hobbies: ["Modern Dance", "Koreografi Tari", "Menyanyi Vokal", "Pilates"],
     socials: {
@@ -280,7 +280,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/alvin.png",
     bio: "Penggagas turnamen olahraga antarkelas yang kompetitif, sportif, dan memupuk solidaritas antarsiswa secara hangat.",
     hobbies: ["Futsal", "Sepak Bola", "Lari Sprint", "Game Sepakbola"],
     socials: {
@@ -293,7 +293,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/bintang.png",
     bio: "Pemusik yang mengorkestrasi pertunjukan band sekolah serta aransemen musik untuk festival seni tahunan Taruna Mandiri.",
     hobbies: ["Drumming", "Bermain Bass", "Sound Arranging", "Bulu Tangkis"],
     socials: {
@@ -306,7 +306,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/zhafran.png",
     bio: "Aktif membangun antusiasme kebugaran siswa lewat liga basket, senam ceria, dan kegiatan jasmani yang seru dan menyehatkan.",
     hobbies: ["Street Basketball", "Workout", "Sepeda BMX", "Musik Hip-Hop"],
     socials: {
@@ -319,7 +319,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/asha.png",
     bio: "Mewadahi kecintaan seni rupa dan pameran karya visual siswa agar bakat seni rupa sekolah mendapatkan panggung apresiasi.",
     hobbies: ["Seni Lukis Kanvas", "Ilustrasi Manual", "Kerajinan Tangan", "Fotografi"],
     socials: {
@@ -332,7 +332,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Seniora",
     badge: "Anggota Seniora",
     division: "Divisi Seni & Olahraga",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Seniora/talitha.png",
     bio: "Menyemarakkan teater dan drama musikal sekolah, mengasah ekspresi seni peran siswa dengan penuh rasa percaya diri.",
     hobbies: ["Seni Peran / Teater", "Menyanyi", "Membaca Sastra", "Bulu Tangkis"],
     socials: {
@@ -345,7 +345,7 @@ const OSIS_MEMBERS = {
     role: "Koordinasi Agama",
     badge: "Koordinator Agama",
     division: "Divisi Kerohanian & Budi Pekerti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Agama/rafa.png",
     bio: "Menuntun kegiatan kerohanian yang menyejukkan hati, mempererat toleransi, dan menanamkan akhlak mulia dalam keseharian siswa.",
     hobbies: ["Tilawah & Tahfidz", "Kajian Keislaman", "Kaligrafi Arab", "Memanah"],
     socials: {
@@ -358,7 +358,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Agama",
     badge: "Anggota Agama",
     division: "Divisi Kerohanian & Budi Pekerti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Agama/abigail.png",
     bio: "Menghidupkan suasana persekutuan doa dan ibadah yang khusyuk, memperkuat tali kasih persaudaraan antarumat beragama di sekolah.",
     hobbies: ["Pelayanan Rohani", "Bermain Piano", "Paduan Suara", "Membaca Renungan"],
     socials: {
@@ -371,7 +371,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Agama",
     badge: "Anggota Agama",
     division: "Divisi Kerohanian & Budi Pekerti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Agama/azizah.png",
     bio: "Menggerakkan bakti sosial, kepedulian yatim piatu, dan infak Jumat berkah guna memupuk empati kemanusiaan seluruh siswa.",
     hobbies: ["Bakti Sosial", "Menulis Refleksi Diri", "Khataman Al-Quran", "Memasak"],
     socials: {
@@ -384,7 +384,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Agama",
     badge: "Anggota Agama",
     division: "Divisi Kerohanian & Budi Pekerti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Agama/agiez.png",
     bio: "Menjaga keteraturan sarana ibadah sekolah dan mengoordinasikan peringatan hari besar keagamaan secara khidmat dan meriah.",
     hobbies: ["Rebana & Hadrah", "Manajemen Masjid", "Futsal Santai", "Membaca Sirah"],
     socials: {
@@ -397,7 +397,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Agama",
     badge: "Anggota Agama",
     division: "Divisi Kerohanian & Budi Pekerti",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Agama/garneto.png",
     bio: "Mendukung dialog kerukunan antarsiswa dan penanaman budi pekerti luhur demi terciptanya harmoni damai di lingkungan sekolah.",
     hobbies: ["Kajian Filosofi", "Diskusi Etika", "Bermain Catur", "Bulu Tangkis"],
     socials: {
@@ -410,7 +410,7 @@ const OSIS_MEMBERS = {
     role: "Koordinasi Humas",
     badge: "Koordinator Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/ifra.png",
     bio: "Jembatan komunikasi interaktif antara OSIS dengan siswa, guru, alumni, serta jejaring organisasi sekolah lain se-Jabodetabek.",
     hobbies: ["Public Relations", "Master of Ceremony", "Networking", "Travelling"],
     socials: {
@@ -423,7 +423,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Humas",
     badge: "Anggota Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/jasmine.png",
     bio: "Komunikator ramah yang mengelola penyampaian pengumuman resmi dan merangkul antusiasme siswa dalam setiap program sekolah.",
     hobbies: ["Broadcasting", "Vlog Komunikasi", "Mendengarkan Musik", "Tenis Meja"],
     socials: {
@@ -436,9 +436,9 @@ const OSIS_MEMBERS = {
     role: "Anggota Humas",
     badge: "Anggota Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/putra.png",
     bio: "Menjalin kemitraan sponsor dan kolaborasi eksternal yang mendukung keberhasilan acara-acara besar OSIS Taruna Mandiri.",
-    hobbies: ["Negosiasi & Pitching", "Fotografi Event", "Basket", "Jelajah Kota"],
+    hobbies: ["Bermain Game", "Nonton Film", "Suka Membaca Sastra", "Memancing"],
     socials: {
       instagram: { handle: "@putra_riwu", url: "https://instagram.com/putra_riwu" },
       tiktok:    { handle: "@putrariwu", url: "https://tiktok.com/@putrariwu" }
@@ -449,7 +449,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Humas",
     badge: "Anggota Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/sasi.png",
     bio: "Mengelola kanal informasi mading dan pusat respon pertanyaan siswa agar aspirasi warga sekolah tertampung secara transparan.",
     hobbies: ["Jurnalistik Sekolah", "Wawancara Siswa", "Menulis Berita", "Badminton"],
     socials: {
@@ -462,7 +462,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Humas",
     badge: "Anggota Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/kayla.png",
     bio: "Menyampaikan suara siswa lewat konten tanya-jawab interaktif dan menyebarkan pesan positif ke seluruh penjuru sekolah.",
     hobbies: ["Voice Over", "Content Creator", "Menari", "Membaca Buku Motivasi"],
     socials: {
@@ -475,7 +475,7 @@ const OSIS_MEMBERS = {
     role: "Anggota Humas",
     badge: "Anggota Humas",
     division: "Divisi Hubungan Masyarakat",
-    image: "assets/LogoTM.jpeg",
+    image: "assets/foto_website/Humas/nadja.png",
     bio: "Menghubungkan kepengurusan OSIS dengan perwakilan kelas (MPK/ketua kelas) untuk memastikan arus koordinasi berjalan lancar.",
     hobbies: ["Komunikasi Publik", "Desain Infografis", "Fotografi Human Interest", "Renang"],
     socials: {
@@ -650,6 +650,24 @@ const OSIS_MEMBERS = {
     // Jika elemen berupa tombol, buka link Google Drive di tab baru
     e.preventDefault();
     window.open(GOOGLE_DRIVE_DOCS_URL, '_blank', 'noopener,noreferrer');
+  });
+})();
+
+
+// ── Populate Profile Card Photos on Homepage ───────────────
+(function initCardPhotos() {
+  const cards = qsa('.profile-card--interactive[data-member-id]');
+  cards.forEach(card => {
+    const memberId = card.getAttribute('data-member-id');
+    const data = OSIS_MEMBERS[memberId];
+    if (data && data.image) {
+      const imgContainer = card.querySelector('.profile-card__img');
+      if (imgContainer) {
+        imgContainer.innerHTML = `
+          <img src="${data.image}" alt="Foto ${data.name}" class="profile-card__photo" loading="lazy" />
+        `;
+      }
+    }
   });
 })();
 
