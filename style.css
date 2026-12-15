@@ -273,12 +273,18 @@ em { font-style: italic; }
 }
 
 .nav__brand-text {
-  font-family: var(--ff-sans);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-family: 'Pacifico', cursive;
+  font-size: 1.05rem;
+  font-weight: 400;
   line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 18px rgba(240, 206, 122, 0.45);
 }
-.nav__brand-text em { font-style: italic; color: var(--gold-light); }
+.nav__brand-text em {
+  font-style: normal;
+  color: var(--gold-light);
+  text-shadow: 0 0 22px rgba(240, 206, 122, 0.65);
+}
 
 .nav__links {
   display: flex;
@@ -2585,211 +2591,466 @@ body.modal-open {
 .drift-star.s9  { width: 2.5px; height: 2.5px; background: var(--violet); top: 38%; left: 4%; animation-delay: 3.4s, -16s; }
 .drift-star.s10 { width: 4px; height: 4px; background: var(--gold-light); top: 82%; left: 18%; animation-delay: 1.5s, -25s; }
 
-/* ── Flying Magical Glowing Butterflies ── */
+/* ── Flying Butterflies ── */
+
+/*
+ * Struktur tiap kupu-kupu:
+ *   .butterfly-flight.bfN   — container posisi & jalur terbang (flight path animation)
+ *     .butterfly             — ukuran & efek cahaya keseluruhan
+ *       .wing.wing--upper-left  — sayap atas kiri
+ *       .wing.wing--upper-right — sayap atas kanan
+ *       .wing.wing--lower-left  — sayap bawah kiri (lebih kecil)
+ *       .wing.wing--lower-right — sayap bawah kanan (lebih kecil)
+ *       .butterfly-body         — tubuh tengah
+ *       .fairy-dust             — container partikel jejak
+ *         .dust-p.dp1/.dp2/.dp3 — tiga partikel dengan delay berbeda
+ */
+
+/* ── Container flight ── */
 .butterfly-flight {
   position: absolute;
   pointer-events: none;
   z-index: 1;
+  /* will-change agar browser mengalokasikan layer komposit sejak awal */
+  will-change: transform, opacity;
 }
 
+/* ── Body kupu-kupu ── */
 .butterfly {
   position: relative;
-  width: 38px;
-  height: 30px;
+  /*
+   * Dimensi: lebar 44px, tinggi 36px.
+   * Rasio 11:9 — sedikit lebih lebar dari tinggi, proporsional untuk
+   * kupu-kupu dua pasang sayap.
+   */
+  width: 44px;
+  height: 36px;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 0 12px rgba(186, 147, 255, 0.95)) drop-shadow(0 0 22px rgba(240, 206, 122, 0.6));
+  /*
+   * Glow diperhalus: opacity 0.45 (dari 0.95) agar tidak neon.
+   * Hanya satu drop-shadow violet lembut — tidak bertumpuk dua.
+   */
+  filter: drop-shadow(0 0 6px rgba(160, 110, 240, 0.45));
 }
 
-.body-glow {
+/* ── Tubuh tengah ── */
+.butterfly-body {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 4px;
-  height: 18px;
-  background: linear-gradient(to bottom, #FFFFFF, var(--gold-light));
-  border-radius: 6px;
-  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 1), 0 0 18px 5px rgba(186, 147, 255, 0.9);
+  width: 3px;
+  height: 16px;
+  /*
+   * Gradient dari violet gelap ke ungu medium — tidak putih pekat.
+   * Border-radius penuh di ujung memberi bentuk lonjong organik.
+   */
+  background: linear-gradient(to bottom, rgba(200, 170, 255, 0.9), rgba(120, 70, 200, 0.75));
+  border-radius: 50%;
+  /*
+   * Glow kecil, soft — cukup memberi kesan bercahaya tanpa neon.
+   * Spread radius 2px, bukan 5px.
+   */
+  box-shadow: 0 0 5px 2px rgba(180, 130, 255, 0.4);
   z-index: 3;
 }
 
+/* ── Sayap — base shared styles ── */
 .wing {
   position: absolute;
-  top: 0;
-  width: 19px;
-  height: 28px;
-  border-radius: 50% 50% 20% 60%;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.98) 0%, rgba(200, 165, 255, 0.9) 40%, rgba(147, 83, 255, 0.85) 70%, rgba(240, 206, 122, 0.75) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.8);
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(147, 83, 255, 0.8);
-  opacity: 0.95;
+  /*
+   * Sayap atas: 20×26px. Tinggi lebih dari lebar mengikuti proporsi
+   * sayap Lepidoptera yang umum — bagian depan membulat, ujung bawah
+   * sedikit meruncing ke dalam.
+   */
+  width: 20px;
+  height: 26px;
+  /*
+   * Warna: violet medium ke violet-tua, ada highlight tipis di sudut
+   * dalam via second stop. Tidak ada putih pekat atau emas mencolok.
+   */
+  background: linear-gradient(
+    145deg,
+    rgba(190, 150, 255, 0.82) 0%,
+    rgba(130, 80, 220, 0.78) 55%,
+    rgba(90, 50, 170, 0.70) 100%
+  );
+  /*
+   * Border tipis dengan opacity rendah — 0.3, bukan 0.8.
+   * Memberi definisi tepi tanpa terlihat seperti outline keras.
+   */
+  border: 1px solid rgba(210, 180, 255, 0.3);
+  opacity: 0.88;
 }
 
-.wing--left {
-  left: 1px;
-  transform-origin: right center;
-  animation: flapLeft 0.22s ease-in-out infinite alternate;
+/* ── Sayap atas kiri ── */
+.wing--upper-left {
+  /*
+   * Border-radius: sudut depan atas (top-left) sangat membulat,
+   * sudut belakang bawah (bottom-right) sedikit lancip ke dalam —
+   * meniru bentuk forewing kupu-kupu.
+   * Format: top-left top-right bottom-right bottom-left
+   */
+  border-radius: 72% 30% 55% 18%;
+  top: 1px;
+  left: 2px;
+  transform-origin: right 60%;
+  animation: flapUpperLeft 0.24s ease-in-out infinite alternate;
 }
 
-.wing--right {
-  right: 1px;
-  transform-origin: left center;
-  transform: scaleX(-1);
-  animation: flapRight 0.22s ease-in-out infinite alternate;
+/* ── Sayap atas kanan (mirror dari kiri) ── */
+.wing--upper-right {
+  border-radius: 30% 72% 18% 55%;
+  top: 1px;
+  right: 2px;
+  transform-origin: left 60%;
+  animation: flapUpperRight 0.24s ease-in-out infinite alternate;
 }
 
-@keyframes flapLeft {
-  0%   { transform: rotateY(0deg) rotateZ(10deg); }
-  100% { transform: rotateY(68deg) rotateZ(-12deg); }
+/* ── Sayap bawah kiri ── */
+.wing--lower-left {
+  /*
+   * Dimensi: 15×17px — lebih kecil dari sayap atas (~75%).
+   * Border-radius lebih bulat di luar, sedikit lancip di sudut ekor
+   * (bottom-right) — meniru hindwing kupu-kupu.
+   * Warna sedikit lebih gelap dari sayap atas.
+   */
+  width: 15px;
+  height: 17px;
+  border-radius: 35% 65% 20% 68%;
+  background: linear-gradient(
+    135deg,
+    rgba(160, 115, 230, 0.75) 0%,
+    rgba(100, 55, 185, 0.70) 60%,
+    rgba(75, 35, 150, 0.60) 100%
+  );
+  bottom: 1px;
+  left: 3px;
+  transform-origin: right 30%;
+  animation: flapLowerLeft 0.24s ease-in-out infinite alternate;
 }
 
-@keyframes flapRight {
-  0%   { transform: scaleX(-1) rotateY(0deg) rotateZ(10deg); }
-  100% { transform: scaleX(-1) rotateY(68deg) rotateZ(-12deg); }
+/* ── Sayap bawah kanan (mirror dari kiri) ── */
+.wing--lower-right {
+  width: 15px;
+  height: 17px;
+  border-radius: 65% 35% 68% 20%;
+  background: linear-gradient(
+    225deg,
+    rgba(160, 115, 230, 0.75) 0%,
+    rgba(100, 55, 185, 0.70) 60%,
+    rgba(75, 35, 150, 0.60) 100%
+  );
+  bottom: 1px;
+  right: 3px;
+  transform-origin: left 30%;
+  animation: flapLowerRight 0.24s ease-in-out infinite alternate;
 }
 
-/* Fairy dust starlight trail behind the butterfly */
+/*
+ * ── Keyframes kepakan sayap ──
+ *
+ * Prinsip:
+ * - rotateY menentukan seberapa "tertutup" sayap saat terlipat.
+ *   Nilai 52° (dari 68° lama) agar sayap tidak terlihat sepenuhnya flat.
+ * - rotateZ kecil memberi sudut natural saat membuka/menutup.
+ * - Sayap bawah bergerak lebih terbatas (rotateY 38°) karena hindwing
+ *   kupu-kupu memang bergerak lebih kecil dari forewing.
+ * - Sayap kiri dan kanan menggunakan keyframe terpisah agar bisa
+ *   diberi variasi timing di masa mendatang.
+ */
+
+@keyframes flapUpperLeft {
+  0%   { transform: rotateY(0deg)  rotateZ(8deg); }
+  100% { transform: rotateY(52deg) rotateZ(-8deg); }
+}
+
+@keyframes flapUpperRight {
+  0%   { transform: rotateY(0deg)  rotateZ(-8deg); }
+  100% { transform: rotateY(-52deg) rotateZ(8deg); }
+}
+
+@keyframes flapLowerLeft {
+  0%   { transform: rotateY(0deg)  rotateZ(12deg); }
+  100% { transform: rotateY(38deg) rotateZ(-5deg); }
+}
+
+@keyframes flapLowerRight {
+  0%   { transform: rotateY(0deg)   rotateZ(-12deg); }
+  100% { transform: rotateY(-38deg) rotateZ(5deg); }
+}
+
+/* ── Fairy dust — tiga partikel ── */
 .fairy-dust {
   position: absolute;
-  top: 100%;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
+  pointer-events: none;
+  /* Container tidak memiliki dimensi sendiri */
+}
+
+/*
+ * Tiap partikel adalah lingkaran kecil 2–3px.
+ * Masing-masing diposisikan secara relatif dari titik pusat kupu-kupu
+ * via transform offset, lalu berpulse dengan delay berbeda sehingga
+ * tidak serentak.
+ */
+.dust-p {
+  position: absolute;
   border-radius: 50%;
-  background: var(--gold-light);
-  box-shadow:
-    -6px 8px 4px 1px rgba(240, 206, 122, 0.6),
-    5px 14px 6px 1.5px rgba(186, 147, 255, 0.7),
-    -2px 22px 8px 2px rgba(123, 224, 255, 0.5),
-    4px 30px 10px 2.5px rgba(255, 255, 255, 0.4);
-  opacity: 0.75;
-  animation: dustPulse 0.8s ease-in-out infinite alternate;
+  opacity: 0;
+  animation: dustFade 1.4s ease-in-out infinite;
 }
 
-@keyframes dustPulse {
-  0%   { opacity: 0.4; transform: translateX(-50%) scale(0.8); }
-  100% { opacity: 0.95; transform: translateX(-50%) scale(1.2); }
+.dust-p.dp1 {
+  width: 2.5px;
+  height: 2.5px;
+  background: rgba(220, 190, 255, 0.7);
+  /* Trail: sedikit di belakang & bawah kupu-kupu */
+  transform: translate(-3px, 10px);
+  animation-delay: 0s;
 }
 
-/* ── Organic Flight Paths across the Screen ── */
+.dust-p.dp2 {
+  width: 2px;
+  height: 2px;
+  background: rgba(240, 210, 255, 0.6);
+  transform: translate(3px, 18px);
+  animation-delay: 0.46s;
+}
+
+.dust-p.dp3 {
+  width: 1.5px;
+  height: 1.5px;
+  background: rgba(200, 170, 255, 0.5);
+  transform: translate(-1px, 26px);
+  animation-delay: 0.92s;
+}
+
+
+@keyframes dustFade {
+  0%   { opacity: 0;    scale: 0.6; }
+  25%  { opacity: 0.55; scale: 1;   }
+  75%  { opacity: 0.3;  scale: 0.9; }
+  100% { opacity: 0;    scale: 0.5; }
+}
+
+/* ── Variasi warna per individu kupu-kupu ──
+ *
+ * Setiap .bfN mendapatkan warna sayap yang sedikit berbeda
+ * melalui CSS custom property --wing-hue yang di-override.
+ * Karena sayap menggunakan warna literal bukan var(), kita
+ * pakai filter hue-rotate pada .butterfly langsung.
+ * Rentang rotasi dipilih kecil (0–30°) agar tetap dalam
+ * family warna ungu-biru, tidak menyimpang ke hijau atau merah.
+ */
+
+/* bf1: ungu standar — tidak ada override (0°) */
+.bf1 .butterfly { filter: drop-shadow(0 0 6px rgba(160, 110, 240, 0.4)); }
+
+/* bf2: sedikit lebih biru (hue +18°) */
+.bf2 .butterfly {
+  filter: drop-shadow(0 0 5px rgba(120, 110, 255, 0.38)) hue-rotate(18deg);
+}
+
+/* bf3: sedikit lebih hangat — indigo-ungu (hue -10°) */
+.bf3 .butterfly {
+  filter: drop-shadow(0 0 5px rgba(170, 100, 230, 0.38)) hue-rotate(-10deg);
+}
+
+/* bf4: lebih terang, ungu muda (hue +12°) */
+.bf4 .butterfly {
+  filter: drop-shadow(0 0 5px rgba(140, 120, 255, 0.35)) hue-rotate(12deg);
+}
+
+/* bf5: ungu tua, paling redup (hue -8°) */
+.bf5 .butterfly {
+  filter: drop-shadow(0 0 5px rgba(140, 90, 215, 0.32)) hue-rotate(-8deg);
+}
+
+/*
+ * Variasi durasi kepakan sayap per individu.
+ * Override animation-duration pada wing di dalam masing-masing .bfN.
+ * bf1: 0.24s (default) — tidak perlu override
+ */
+.bf2 .wing { animation-duration: 0.28s; }
+.bf3 .wing { animation-duration: 0.21s; }
+.bf4 .wing { animation-duration: 0.26s; }
+.bf5 .wing { animation-duration: 0.30s; }
+
+/* ── Posisi & jalur terbang ── */
+
+/*
+ * Masing-masing .bfN memiliki:
+ * - posisi awal berbeda (top / left atau right)
+ * - skala berbeda (ukuran visual)
+ * - jalur terbang (flightPathN) berbeda
+ * - durasi & delay berbeda
+ *
+ * Skala: bf1=1.0 (terbesar), bf4=0.72 (terkecil)
+ * Ini menciptakan kedalaman — kupu-kupu yang lebih kecil
+ * seolah terbang lebih jauh di latar.
+ */
+
 .bf1 {
-  top: 20%;
-  left: -80px;
-  animation: flightPath1 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  top: 22%;
+  left: -60px;
+  animation: flightPath1 22s cubic-bezier(0.37, 0, 0.63, 1) infinite;
 }
 
 .bf2 {
-  top: 48%;
-  right: -80px;
-  transform: scale(0.85);
-  animation: flightPath2 22s cubic-bezier(0.4, 0, 0.2, 1) infinite 2s;
+  top: 50%;
+  right: -60px;
+  animation: flightPath2 26s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite 3s;
 }
 
 .bf3 {
-  top: 72%;
-  left: -80px;
-  transform: scale(0.9);
-  animation: flightPath3 24s cubic-bezier(0.4, 0, 0.2, 1) infinite 5s;
+  top: 68%;
+  left: -60px;
+  animation: flightPath3 28s cubic-bezier(0.37, 0, 0.63, 1) infinite 7s;
 }
 
 .bf4 {
-  top: 12%;
-  right: -80px;
-  transform: scale(0.75);
-  animation: flightPath4 25s cubic-bezier(0.4, 0, 0.2, 1) infinite 8s;
+  top: 14%;
+  right: -60px;
+  animation: flightPath4 24s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite 11s;
 }
 
 .bf5 {
-  top: 85%;
-  right: -80px;
-  transform: scale(0.8);
-  animation: flightPath2 30s cubic-bezier(0.4, 0, 0.2, 1) infinite 22s;
+  top: 82%;
+  right: -60px;
+  animation: flightPath5 32s cubic-bezier(0.37, 0, 0.63, 1) infinite 19s;
 }
 
-/* Flight Trajectories */
+/*
+ * ── Keyframes jalur terbang ──
+ *
+ * Prinsip desain jalur:
+ * - Waypoint lebih banyak (6–7 titik) agar gerakan terasa organik,
+ *   tidak linear.
+ * - Variasi vertikal (translateY) diperbesar sedikit untuk memberi
+ *   kesan "melayang bebas" tapi tidak ekstrem.
+ * - rotate() pada transform — diterapkan di level .butterfly-flight
+ *   bukan .butterfly agar tidak mengganggu transform sayap.
+ *   Sudut rotasi kecil (±12°) mencerminkan tilt alami saat berbelok.
+ * - Scale disertakan di dalam keyframe sehingga tidak perlu override
+ *   terpisah, dan setiap bf bisa memiliki scale unik.
+ * - opacity: fade in di 8%, stabil, fade out mulai 92%.
+ *
+ * Jalur ganjil (bf1, bf3): kiri → kanan (translateX positif)
+ * Jalur genap (bf2, bf4): kanan → kiri (translateX negatif)
+ * bf5: kanan → kiri, jalur independen
+ */
+
 @keyframes flightPath1 {
-  0% {
-    transform: translate3d(0, 0, 0) rotate(25deg);
-    opacity: 0;
-  }
-  5% { opacity: 0.85; }
-  25% {
-    transform: translate3d(30vw, -8vh, 0) rotate(15deg);
-  }
-  50% {
-    transform: translate3d(55vw, 12vh, 0) rotate(35deg);
-  }
-  75% {
-    transform: translate3d(85vw, -4vh, 0) rotate(20deg);
-    opacity: 0.85;
-  }
-  98% { opacity: 0.6; }
-  100% {
-    transform: translate3d(115vw, 10vh, 0) rotate(30deg);
-    opacity: 0;
-  }
+  0%   { transform: translate3d(0, 0, 0) rotate(10deg) scale(1);        opacity: 0; }
+  8%   { opacity: 0.78; }
+  20%  { transform: translate3d(22vw, -6vh, 0)  rotate(5deg)  scale(1); }
+  38%  { transform: translate3d(44vw, 9vh, 0)   rotate(14deg) scale(1); }
+  55%  { transform: translate3d(62vw, -4vh, 0)  rotate(7deg)  scale(1); }
+  72%  { transform: translate3d(82vw, 7vh, 0)   rotate(11deg) scale(1); opacity: 0.78; }
+  92%  { opacity: 0.5; }
+  100% { transform: translate3d(110vw, 2vh, 0)  rotate(8deg)  scale(1); opacity: 0; }
 }
 
 @keyframes flightPath2 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.85) rotate(-35deg);
-    opacity: 0;
-  }
-  5% { opacity: 0.85; }
-  30% {
-    transform: translate3d(-35vw, 15vh, 0) scale(0.85) rotate(-20deg);
-  }
-  60% {
-    transform: translate3d(-65vw, -10vh, 0) scale(0.85) rotate(-40deg);
-  }
-  85% {
-    transform: translate3d(-90vw, 8vh, 0) scale(0.85) rotate(-25deg);
-    opacity: 0.85;
-  }
-  98% { opacity: 0.6; }
-  100% {
-    transform: translate3d(-115vw, -5vh, 0) scale(0.85) rotate(-30deg);
-    opacity: 0;
-  }
+  0%   { transform: translate3d(0, 0, 0) rotate(-8deg) scale(0.84);           opacity: 0; }
+  8%   { opacity: 0.72; }
+  22%  { transform: translate3d(-24vw, 10vh, 0)  rotate(-4deg)  scale(0.84); }
+  42%  { transform: translate3d(-48vw, -8vh, 0)  rotate(-13deg) scale(0.84); }
+  60%  { transform: translate3d(-68vw, 6vh, 0)   rotate(-6deg)  scale(0.84); }
+  78%  { transform: translate3d(-88vw, -5vh, 0)  rotate(-10deg) scale(0.84); opacity: 0.72; }
+  92%  { opacity: 0.45; }
+  100% { transform: translate3d(-112vw, 4vh, 0)  rotate(-7deg)  scale(0.84); opacity: 0; }
 }
 
 @keyframes flightPath3 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.9) rotate(20deg);
-    opacity: 0;
-  }
-  5% { opacity: 0.85; }
-  35% {
-    transform: translate3d(40vw, -16vh, 0) scale(0.9) rotate(40deg);
-  }
-  70% {
-    transform: translate3d(75vw, 6vh, 0) scale(0.9) rotate(15deg);
-    opacity: 0.85;
-  }
-  98% { opacity: 0.6; }
-  100% {
-    transform: translate3d(115vw, -12vh, 0) scale(0.9) rotate(30deg);
-    opacity: 0;
-  }
+  0%   { transform: translate3d(0, 0, 0) rotate(12deg) scale(0.90);          opacity: 0; }
+  8%   { opacity: 0.70; }
+  18%  { transform: translate3d(18vw, -10vh, 0) rotate(8deg)   scale(0.90); }
+  36%  { transform: translate3d(40vw, 5vh, 0)   rotate(16deg)  scale(0.90); }
+  58%  { transform: translate3d(65vw, -7vh, 0)  rotate(9deg)   scale(0.90); }
+  76%  { transform: translate3d(86vw, 8vh, 0)   rotate(13deg)  scale(0.90); opacity: 0.70; }
+  92%  { opacity: 0.42; }
+  100% { transform: translate3d(112vw, -4vh, 0) rotate(10deg)  scale(0.90); opacity: 0; }
 }
 
 @keyframes flightPath4 {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.75) rotate(-30deg);
-    opacity: 0;
+  0%   { transform: translate3d(0, 0, 0) rotate(-11deg) scale(0.72);          opacity: 0; }
+  8%   { opacity: 0.65; }
+  25%  { transform: translate3d(-20vw, -9vh, 0)  rotate(-6deg)  scale(0.72); }
+  45%  { transform: translate3d(-48vw, 11vh, 0)  rotate(-14deg) scale(0.72); }
+  65%  { transform: translate3d(-72vw, -6vh, 0)  rotate(-8deg)  scale(0.72); opacity: 0.65; }
+  88%  { opacity: 0.4; }
+  100% { transform: translate3d(-108vw, 5vh, 0)  rotate(-10deg) scale(0.72); opacity: 0; }
+}
+
+@keyframes flightPath5 {
+  0%   { transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.80);           opacity: 0; }
+  8%   { opacity: 0.68; }
+  20%  { transform: translate3d(-18vw, 8vh, 0)   rotate(-3deg)  scale(0.80); }
+  40%  { transform: translate3d(-42vw, -11vh, 0) rotate(-12deg) scale(0.80); }
+  62%  { transform: translate3d(-66vw, 6vh, 0)   rotate(-5deg)  scale(0.80); }
+  80%  { transform: translate3d(-86vw, -7vh, 0)  rotate(-9deg)  scale(0.80); opacity: 0.68; }
+  93%  { opacity: 0.4; }
+  100% { transform: translate3d(-112vw, 3vh, 0)  rotate(-7deg)  scale(0.80); opacity: 0; }
+}
+
+/* ── Responsivitas ──
+ *
+ * Tablet (≤1024px): sembunyikan bf4 agar tidak terlalu ramai.
+ * Mobile (≤767px):  hanya tampilkan bf1 dan bf3; keduanya dikecilkan.
+ * Ini dilakukan via display:none pada .butterfly-flight
+ * yang tidak akan memengaruhi elemen lain.
+ */
+@media (max-width: 1024px) {
+  .bf4 { display: none; }
+}
+
+@media (max-width: 767px) {
+  .bf2, .bf4, .bf5 { display: none; }
+
+  /* Perkecil dua kupu-kupu yang tersisa di mobile */
+  .bf1 .butterfly,
+  .bf3 .butterfly {
+    width: 30px;
+    height: 24px;
   }
-  5% { opacity: 0.85; }
-  30% {
-    transform: translate3d(-30vw, -12vh, 0) scale(0.75) rotate(-15deg);
+
+  .bf1 .wing--upper-left,
+  .bf1 .wing--upper-right,
+  .bf3 .wing--upper-left,
+  .bf3 .wing--upper-right {
+    width: 14px;
+    height: 18px;
   }
-  65% {
-    transform: translate3d(-70vw, 14vh, 0) scale(0.75) rotate(-35deg);
-    opacity: 0.85;
+
+  .bf1 .wing--lower-left,
+  .bf1 .wing--lower-right,
+  .bf3 .wing--lower-left,
+  .bf3 .wing--lower-right {
+    width: 11px;
+    height: 12px;
   }
-  98% { opacity: 0.6; }
-  100% {
-    transform: translate3d(-115vw, 4vh, 0) scale(0.75) rotate(-25deg);
-    opacity: 0;
+}
+
+/* ── Reduced motion ──
+ *
+ * Jika pengguna mengaktifkan "reduce motion" di sistem operasi,
+ * animasi kepakan dan jalur terbang dinonaktifkan.
+ * Kupu-kupu tetap hadir sebagai ornamen visual statis
+ * dengan opacity rendah — tidak menghilang sepenuhnya.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-flight {
+    animation: none !important;
+    opacity: 0.3;
+    /* Posisikan di tengah layar sebagai dekorasi diam */
+    transform: translate(0, 0) !important;
+  }
+
+  .wing,
+  .dust-p {
+    animation: none !important;
   }
 }
