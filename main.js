@@ -706,7 +706,7 @@ const OSIS_MEMBERS = {
 
     // Render Avatar (3:4 portrait)
     avatarEl.innerHTML = `
-      <img src="${data.image || 'assets/LogoTM.jpeg'}" alt="Foto ${data.name}" class="profile-modal__avatar-img" />
+      <img src="${data.image || 'assets/LogoTM.png'}" alt="Foto ${data.name}" class="profile-modal__avatar-img" />
     `;
 
     // Render Hobbies as modern capsule pills
